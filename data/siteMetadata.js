@@ -12,7 +12,7 @@ const siteMetadata = {
   siteLogo: `${process.env.BASE_PATH || ''}/static/images/logo.png`,
   socialBanner: `${process.env.BASE_PATH || ''}/static/images/twitter-card.png`,
   email: '',
-  github: 'https://github.com/kevcornelio',
+  github: '',
   linkedin: 'https://www.linkedin.com/in/kevin-cornelio-0b066728',
   locale: 'en-US',
   // set to true if you want a navbar fixed to the top

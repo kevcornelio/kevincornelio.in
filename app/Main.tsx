@@ -51,7 +51,7 @@ const personJsonLd = {
     { '@type': 'Organization', name: 'Zeke AI', url: 'https://zeke-ai.com' },
   ],
   address: { '@type': 'PostalAddress', addressLocality: 'Bengaluru', addressCountry: 'IN' },
-  sameAs: [siteMetadata.linkedin, siteMetadata.github],
+  sameAs: [siteMetadata.linkedin],
 }
 
 export default function Home({ posts }) {
