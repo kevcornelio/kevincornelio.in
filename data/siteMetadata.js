@@ -3,7 +3,8 @@ const siteMetadata = {
   title: 'Kevin Cornelio',
   author: 'Kevin Cornelio',
   headerTitle: 'Kevin Cornelio',
-  description: 'Cybersecurity leader. Writing about security, tech, and everything in between.',
+  description:
+    'Kevin Cornelio: cybersecurity leader with 15+ years in security operations and threat detection, and founder of Zeke AI.',
   language: 'en-us',
   theme: 'light', // system, dark or light
   siteUrl: 'https://kevincornelio.in',
