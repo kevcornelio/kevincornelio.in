@@ -101,6 +101,8 @@ export const Blog = defineDocumentType(() => ({
     title: { type: 'string', required: true },
     date: { type: 'date', required: true },
     tags: { type: 'list', of: { type: 'string' }, default: [] },
+    // 'tech' = Security & Tech, 'personal' = Personal (see data/blogCategories.ts)
+    category: { type: 'enum', options: ['tech', 'personal'], default: 'personal' },
     lastmod: { type: 'date' },
     draft: { type: 'boolean' },
     summary: { type: 'string' },

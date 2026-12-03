@@ -9,6 +9,7 @@ import Link from '@/components/Link'
 import Tag from '@/components/Tag'
 import siteMetadata from '@/data/siteMetadata'
 import tagData from 'app/tag-data.json'
+import { blogCategories, BlogCategory } from '@/data/blogCategories'
 
 interface PaginationProps {
   totalPages: number
@@ -19,6 +20,7 @@ interface ListLayoutProps {
   title: string
   initialDisplayPosts?: CoreContent<Blog>[]
   pagination?: PaginationProps
+  activeCategory?: BlogCategory | 'all'
 }
 
 function Pagination({ totalPages, currentPage }: PaginationProps) {
@@ -66,11 +68,41 @@ function Pagination({ totalPages, currentPage }: PaginationProps) {
   )
 }
 
+function CategoryTabs({ active }: { active: BlogCategory | 'all' }) {
+  const tabs = [{ slug: 'all', title: 'All', href: '/blog' }].concat(
+    blogCategories.map((c) => ({ slug: c.slug, title: c.title, href: `/blog/${c.slug}` }))
+  )
+  return (
+    <nav aria-label="Blog sections" className="mb-6 flex flex-wrap gap-2">
+      {tabs.map((tab) =>
+        tab.slug === active ? (
+          <span
+            key={tab.slug}
+            aria-current="page"
+            className="bg-primary-800 dark:bg-primary-600 rounded-full px-4 py-1.5 text-sm font-semibold text-white"
+          >
+            {tab.title}
+          </span>
+        ) : (
+          <Link
+            key={tab.slug}
+            href={tab.href}
+            className="hover:border-primary-400 rounded-full border border-gray-300 px-4 py-1.5 text-sm font-medium text-gray-700 transition-colors dark:border-gray-700 dark:text-gray-300"
+          >
+            {tab.title}
+          </Link>
+        )
+      )}
+    </nav>
+  )
+}
+
 export default function ListLayoutWithTags({
   posts,
   title,
   initialDisplayPosts = [],
   pagination,
+  activeCategory,
 }: ListLayoutProps) {
   const pathname = usePathname()
   const tagCounts = tagData as Record<string, number>
@@ -123,7 +155,13 @@ export default function ListLayoutWithTags({
               </ul>
             </div>
           </div>
-          <div>
+          <div className="w-full">
+            {activeCategory && <CategoryTabs active={activeCategory} />}
+            {activeCategory && displayPosts.length === 0 && (
+              <p className="py-5 text-gray-500 dark:text-gray-400">
+                The first article in this section is on its way. Check back soon.
+              </p>
+            )}
             <ul>
               {displayPosts.map((post) => {
                 const { path, date, title, summary, tags } = post
