@@ -15,7 +15,6 @@ export default function Footer() {
         <div className="flex space-x-4">
           <SocialIcon kind="mail" href={`mailto:${siteMetadata.email}`} size={5} />
           <SocialIcon kind="linkedin" href={siteMetadata.linkedin} size={5} />
-          <SocialIcon kind="github" href={siteMetadata.github} size={5} />
         </div>
       </div>
     </footer>

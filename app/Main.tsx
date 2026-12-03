@@ -39,21 +39,42 @@ function SectionHeading({ title, href, linkText }) {
   )
 }
 
-export default function Home({ posts }) {
-  const featuredProject = projectsData[0]
+// Structured data so search engines understand who the site is about
+const personJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: siteMetadata.author,
+  url: siteMetadata.siteUrl,
+  jobTitle: 'Cybersecurity Leader',
+  worksFor: [
+    { '@type': 'Organization', name: 'Fidelity Investments' },
+    { '@type': 'Organization', name: 'Zeke AI', url: 'https://zeke-ai.com' },
+  ],
+  address: { '@type': 'PostalAddress', addressLocality: 'Bengaluru', addressCountry: 'IN' },
+  sameAs: [siteMetadata.linkedin],
+}
 
+export default function Home({ posts }) {
   return (
     <div className="space-y-20">
       <section className="pt-6 md:pt-12">
         <p className="text-primary-700 dark:text-primary-400 mb-4 text-sm font-semibold tracking-wider uppercase">
-          Cybersecurity Leader · Bengaluru
+          Cybersecurity Leader · Founder, Zeke AI · Bengaluru
         </p>
         <h1 className="max-w-3xl text-4xl leading-tight font-bold tracking-tight text-gray-900 md:text-5xl md:leading-tight dark:text-gray-100">
           Building security operations that keep enterprises ahead of threats.
         </h1>
         <p className="mt-6 max-w-2xl text-lg leading-8 text-gray-600 dark:text-gray-300">
           I'm Kevin Cornelio, a cybersecurity leader with 15+ years in Security Operations, Threat
-          Detection, and Enterprise Protection. I currently work at Fidelity Investments.
+          Detection, and Enterprise Protection. I currently work at Fidelity Investments, and I'm
+          the founder of{' '}
+          <Link
+            href="https://zeke-ai.com"
+            className="text-primary-700 dark:text-primary-400 font-medium hover:underline"
+          >
+            Zeke AI
+          </Link>
+          , a studio building AI that does the work, not just the talking.
         </p>
         <div className="mt-8 flex flex-wrap gap-3">
           <Link
@@ -129,22 +150,30 @@ export default function Home({ posts }) {
         </ul>
       </section>
 
-      {featuredProject && (
+      {projectsData.length > 0 && (
         <section>
-          <SectionHeading title="Side project" href="/projects" linkText="All projects" />
-          <Link
-            href={featuredProject.href || '/projects'}
-            className="group hover:border-primary-300 dark:hover:border-primary-700 block rounded-xl border border-gray-200 p-6 transition-colors dark:border-gray-800"
-          >
-            <h3 className="group-hover:text-primary-700 dark:group-hover:text-primary-400 text-lg font-semibold text-gray-900 transition-colors dark:text-gray-100">
-              {featuredProject.title} &rarr;
-            </h3>
-            <p className="mt-2 max-w-3xl text-gray-600 dark:text-gray-400">
-              {featuredProject.description}
-            </p>
-          </Link>
+          <SectionHeading title="What I'm building" href="/projects" linkText="All projects" />
+          <div className="grid gap-4 md:grid-cols-2">
+            {projectsData.map((project) => (
+              <Link
+                key={project.title}
+                href={project.href || '/projects'}
+                className="group hover:border-primary-300 dark:hover:border-primary-700 block rounded-xl border border-gray-200 p-6 transition-colors dark:border-gray-800"
+              >
+                <h3 className="group-hover:text-primary-700 dark:group-hover:text-primary-400 text-lg font-semibold text-gray-900 transition-colors dark:text-gray-100">
+                  {project.title} &rarr;
+                </h3>
+                <p className="mt-2 text-gray-600 dark:text-gray-400">{project.description}</p>
+              </Link>
+            ))}
+          </div>
         </section>
       )}
+
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
+      />
     </div>
   )
 }
